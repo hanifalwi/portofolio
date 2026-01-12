@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengalaman Kerja - Mayora Electronic</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+        color: #fff;
+        line-height: 1.5;
+        padding: 15px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Header Compact */
+      .header {
+        text-align: center;
+        padding: 25px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .profile-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        box-shadow: 0 5px 20px rgba(74, 144, 226, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .profile-img:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .profile-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      h1 {
+        font-size: 1.6em;
+        margin-bottom: 5px;
+        background: linear-gradient(135deg, #4a90e2, #64b5f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 1em;
+        color: #a0c4e8;
+        margin-bottom: 8px;
+      }
+
+      .duration {
+        display: inline-block;
+        padding: 5px 15px;
+        background: rgba(74, 144, 226, 0.2);
+        border-radius: 15px;
+        font-size: 0.85em;
+        color: #64b5f6;
+      }
+
+      /* Experience Grid - 3 Kolom Seimbang */
+      .experience-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .exp-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 18px;
+        border-radius: 12px;
+        border-left: 3px solid #4a90e2;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: slideIn 0.4s ease-out backwards;
+      }
+
+      .exp-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .exp-card:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .exp-card:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .exp-card:hover {
+        transform: translateX(8px);
+        background: rgba(74, 144, 226, 0.1);
+        border-color: #4a90e2;
+        box-shadow: 0 5px 25px rgba(74, 144, 226, 0.2);
+      }
+
+      .exp-image {
+        width: 100%;
+        height: 140px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a2f4d 0%, #0d1b2a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3em;
+        transition: transform 0.3s ease;
+      }
+
+      .exp-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .exp-card:hover .exp-image {
+        transform: scale(1.02);
+      }
+
+      .exp-card:hover .exp-image img {
+        transform: scale(1.1);
+      }
+
+      .exp-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .exp-icon {
+        font-size: 1.3em;
+      }
+
+      .exp-title {
+        font-size: 1em;
+        color: #4a90e2;
+        font-weight: 600;
+      }
+
+      .exp-desc {
+        color: #c5d9ed;
+        font-size: 0.9em;
+        line-height: 1.6;
+      }
+
+      .highlight {
+        color: #6dd7f4;
+        font-weight: 600;
+      }
+
+      /* Stats Compact */
+      .stats {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stats-title {
+        text-align: center;
+        font-size: 1.2em;
+        margin-bottom: 15px;
+        color: #4a90e2;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .stat-item:hover {
+        background: rgba(74, 144, 226, 0.15);
+        transform: translateY(-3px);
+      }
+
+      .stat-number {
+        font-size: 1.8em;
+        font-weight: bold;
+        background: linear-gradient(135deg, #4a90e2, #64b5f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .stat-label {
+        font-size: 0.75em;
+        color: #a0c4e8;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 15px;
+        color: #7a9cc6;
+        font-size: 0.85em;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .experience-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        h1 {
+          font-size: 1.4em;
+        }
+      }
+
+      @media (min-width: 901px) and (max-width: 1100px) {
+        .experience-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #4a90e2;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="profile-img">
+          <!-- Uncomment dan ganti YOUR_PHOTO_URL dengan link foto Anda -->
+          <img src="assets/image/myra.png" alt="Foto" />
+        </div>
+        <h1>Mayora Electronic</h1>
+        <div class="subtitle">Crew Store</div>
+        <div class="duration">April 2018 - Juni 2018</div>
+      </div>
+
+      <!-- Experience Grid -->
+      <div class="experience-grid">
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_1 dengan link foto pelayanan pelanggan -->
+            <img src="assets/image/myra1.png" alt="Pelayanan Pelanggan" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Customer Service</div>
+          </div>
+          <div class="exp-desc">
+            provide maximum service to more than
+            <span class="highlight">10 buyers</span>
+            every day for customer satisfaction
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_2 dengan link foto display produk -->
+            <img src="assets/image/myra2.png" alt="Display Produk" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Display Management</div>
+          </div>
+          <div class="exp-desc">
+            Manage the layuot of more than
+            <span class="highlight">20 product</span> to create an attractive
+            visual display.
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_3 dengan link foto pengecekan stok -->
+            <img src="assets/image/myra3.png" alt="Pengecekan Stok" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Stocks Management</div>
+          </div>
+          <div class="exp-desc">
+            Perform stock checks of more than
+            <span class="highlight">50 items</span>
+            every week
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stats-title">Main Achievements</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Month</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10+</div>
+            <div class="stat-label">Customer/Day</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Display Product</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Stock Items</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">✓</div>
+            <div class="stat-label">Good Visual</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>Profesional • Best Quality • Team Work</footer>
+    </div>
+  </body>
+</html>

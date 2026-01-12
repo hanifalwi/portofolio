@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experience - PT YMPI</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+        color: #fff;
+        line-height: 1.5;
+        padding: 15px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeIn 0.6s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Header Compact */
+      .header {
+        text-align: center;
+        padding: 25px 20px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        margin-bottom: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .profile-img {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 12px;
+        background: linear-gradient(135deg, #cddef2, #fcfdfe);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 35px;
+        box-shadow: 0 5px 20px rgba(74, 144, 226, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .profile-img:hover {
+        transform: scale(1.1) rotate(5deg);
+      }
+
+      .profile-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+      }
+
+      h1 {
+        font-size: 1.6em;
+        margin-bottom: 5px;
+        background: linear-gradient(135deg, #4a90e2, #64b5f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        font-size: 1em;
+        color: #a0c4e8;
+        margin-bottom: 8px;
+      }
+
+      .duration {
+        display: inline-block;
+        padding: 5px 15px;
+        background: rgba(74, 144, 226, 0.2);
+        border-radius: 15px;
+        font-size: 0.85em;
+        color: #64b5f6;
+      }
+
+      /* Experience Grid - 2 Kolom */
+      .experience-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .exp-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 18px;
+        border-radius: 12px;
+        border-left: 3px solid #4a90e2;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: slideIn 0.4s ease-out backwards;
+      }
+
+      .exp-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .exp-card:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .exp-card:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .exp-card:nth-child(4) {
+        animation-delay: 0.25s;
+      }
+      .exp-card:nth-child(5) {
+        animation-delay: 0.3s;
+      }
+      .exp-card:nth-child(6) {
+        animation-delay: 0.35s;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .exp-card:hover {
+        transform: translateX(8px);
+        background: rgba(74, 144, 226, 0.1);
+        border-color: #4a90e2;
+        box-shadow: 0 5px 25px rgba(74, 144, 226, 0.2);
+      }
+
+      .exp-image {
+        width: 100%;
+        height: 140px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        overflow: hidden;
+        background: linear-gradient(135deg, #1a2f4d 0%, #0d1b2a 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3em;
+        transition: transform 0.3s ease;
+      }
+
+      .exp-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .exp-card:hover .exp-image {
+        transform: scale(1.02);
+      }
+
+      .exp-card:hover .exp-image img {
+        transform: scale(1.1);
+      }
+
+      .exp-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .exp-icon {
+        font-size: 1.3em;
+      }
+
+      .exp-title {
+        font-size: 1em;
+        color: #4a90e2;
+        font-weight: 600;
+      }
+
+      .exp-desc {
+        color: #c5d9ed;
+        font-size: 0.9em;
+        line-height: 1.6;
+      }
+
+      .highlight {
+        color: #6ed2f4;
+        font-weight: 600;
+      }
+
+      /* Stats Compact */
+      .stats {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .stats-title {
+        text-align: center;
+        font-size: 1.2em;
+        margin-bottom: 15px;
+        color: #4a90e2;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .stat-item:hover {
+        background: rgba(74, 144, 226, 0.15);
+        transform: translateY(-3px);
+      }
+
+      .stat-number {
+        font-size: 1.8em;
+        font-weight: bold;
+        background: linear-gradient(135deg, #4a90e2, #64b5f6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .stat-label {
+        font-size: 0.75em;
+        color: #a0c4e8;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 15px;
+        color: #7a9cc6;
+        font-size: 0.85em;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .experience-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        h1 {
+          font-size: 1.4em;
+        }
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #4689d5;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <div class="profile-img">
+          <!-- Uncomment dan ganti YOUR_PHOTO_URL dengan link foto Anda -->
+          <img src="assets/image/logoymha.webp" alt="Foto" />
+        </div>
+        <h1>PT Yamaha Musical Product Indonesia</h1>
+        <div class="subtitle">Production Operator</div>
+        <div class="duration">October 2018 - November 2025</div>
+      </div>
+
+      <!-- Experience Grid -->
+      <div class="experience-grid">
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_1 dengan link foto mesin produksi Anda -->
+            <img src="assets/image/mesin.webp" alt="Mesin Produksi" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Machine operations</div>
+          </div>
+          <div class="exp-desc">
+            Operate production equipment in the form of
+            <span class="highlight">5 types of machines</span> in accordance
+            with company operational standarts.
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_2 dengan link foto quality control -->
+            <img src="assets/image/ympi2.jpg" alt="Quality Control" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Quality Control</div>
+          </div>
+          <div class="exp-desc">
+            Ensure assembly results meet company quality standards
+            <span class="highlight">(zero defect 98%).</span>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_3 dengan link foto tim kolaborasi -->
+            <img src="assets/image/ympi3.jpg" alt="Kolaborasi Tim" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Team Collaboration</div>
+          </div>
+          <div class="exp-desc">
+            Collaborate with
+            <span class="highlight">4 departements</span> to ensure the
+            production process runs smoothly.
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_4 dengan link foto area produksi -->
+            <img src="assets/image/ympi4.jpg" alt="Area Produksi" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Production Targets</div>
+          </div>
+          <div class="exp-desc">
+            Achieve production target of
+            <span class="highlight">250-300 materials per day</span> with the
+            team.
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_5 dengan link foto proses optimasi -->
+            <img src="assets/image/ympi5.jpg" alt="Efisiensi Produksi" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Increased Efficiency</div>
+          </div>
+          <div class="exp-desc">
+            Maximizing the production process, able to increase
+            <span class="highlight">efficiency up to 105%.</span>
+          </div>
+        </div>
+
+        <div class="exp-card">
+          <div class="exp-image">
+            <!-- Ganti PHOTO_URL_6 dengan link foto area kerja bersih -->
+            <img src="assets/image/ympi6.jpg" alt="Area Kerja" />
+          </div>
+          <div class="exp-header">
+            <div class="exp-icon"></div>
+            <div class="exp-title">Safety First</div>
+          </div>
+          <div class="exp-desc">
+            Maintain the work area to ensure safety, cleanliness and
+            <span class="highlight"> Zero work Accident</span>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stats-title">Main Achievements</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">6+</div>
+            <div class="stat-label">Years</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5</div>
+            <div class="stat-label">Machines</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Zero Defect</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Departments</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">300</div>
+            <div class="stat-label">Material per day</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">105%</div>
+            <div class="stat-label">Efficiency</div>
+          </div>
+        </div>
+      </div>
+
+      <footer>Profesional • Best Quality • Team Work</footer>
+    </div>
+  </body>
+</html>
